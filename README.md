@@ -2,7 +2,7 @@
 
 AI-first, web-first kurumsal eğitim, sınav, sertifikasyon ve öğrenme analitiği platformu.
 
-Bu repo, ürünün kanonik dokümantasyonunu ve daha sonra uygulama kodunu barındıracaktır.
+Bu repo, ürünün kanonik dokümantasyonunu ve çalışan uygulama kodunu barındırır.
 
 ## Temel hedef
 
