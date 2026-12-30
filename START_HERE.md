@@ -122,7 +122,9 @@ MUR recovery order:
 
 Current M8 PR: [#149](https://github.com/necdetoskay/kurumsal-ai-egitim-platformu/pull/149). Its hosted CI is green, but the mandatory approved self-hosted runner and final evidence record remain outstanding. Main's current CI still uses `ubuntu-latest` and `pnpm install --no-frozen-lockfile`; PR #149 contains the lockfile/frozen-install work, but is not merged.
 
-The L3 audit's M00–M04 stages must be re-run in order against the current `main` SHA. The 2026-09-23 audit comments are historical baseline evidence, not current PASS/FAIL results.
+**M00 re-audit checkpoint — main@82146ffb (2026-12-30): FAIL/BLOCKED.** The production API now mounts Organization, audience, training, learner, assessment, insight and analytics routes; `apps/web/src/main.tsx` no longer contains `demoSession`/demo-user/demo-tenant; M7 browser E2E passed on PR #147 head `052fc109861a8f5046d036b114c55caa8e64ea56` (CI run #35854283148) and merged to main. However main CI still runs on `ubuntu-latest` and installs with `pnpm install --no-frozen-lockfile`. PR #149 contains a committed lockfile and frozen install, but remains unmerged and still uses a hosted runner. D005/D006 therefore remain unresolved on main. Do not advance the L3 audit to M01 until the M00 gate is resolved under #114.
+
+The 2026-09-23 M00–M04 FAIL notes remain historical baseline evidence; the new checkpoint above supersedes their implementation observations but not their audit-stage outcome.
 
 ## 7. Çalışma ilkesi
 
