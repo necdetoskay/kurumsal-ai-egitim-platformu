@@ -96,7 +96,7 @@ Whole-application debt loop: **#114 — L3 Whole-application debt closure loop**
 
 Current verdict:
 
-**MISSION E2E QUALIFIED / RELEASE HARDENING OPEN**
+**M7 mission E2E evidence is green; L3 M00–M04 re-audit and M8 release hardening remain open.**
 
 Verified phase state:
 - **M0:** closed; Organization canonical work promoted to main by PR #108.
@@ -104,7 +104,7 @@ Verified phase state:
 - **M7:** closed; browser-backed mission E2E merged through PR #147 / issue #136.
 - **M8:** active; PR #149 remains open and the self-hosted runner plus final evidence gates are not yet satisfied.
 
-Issues #107, #110 and #112 were closed with evidence comments on 2026-12-30. This does not close parent #105 or whole-application loop #114.
+Issues #107, #110 and #112 were closed with evidence comments on 2026-12-30. These are M0/M1 capability-phase issues; they do not close the separate L3 audit stages M00–M04 under #114. The #114 audit comments from 2026-09-23 record the earlier baseline as FAIL and must be re-audited against the post-repair main baseline. Parent #105 and whole-application loop #114 remain open.
 
 The single V1 release baseline remains main. The former Organization canonical branch is now an integration-history reference, not an outstanding promotion target.
 
@@ -120,7 +120,9 @@ MUR recovery order:
 → `M7 Mission E2E — qualified`
 → `M8 Release Hardening — open`
 
-Current M8 PR: [#149](https://github.com/necdetoskay/kurumsal-ai-egitim-platformu/pull/149). Its hosted CI is green, but the mandatory approved self-hosted runner and final evidence record remain outstanding.
+Current M8 PR: [#149](https://github.com/necdetoskay/kurumsal-ai-egitim-platformu/pull/149). Its hosted CI is green, but the mandatory approved self-hosted runner and final evidence record remain outstanding. Main's current CI still uses `ubuntu-latest` and `pnpm install --no-frozen-lockfile`; PR #149 contains the lockfile/frozen-install work, but is not merged.
+
+The L3 audit's M00–M04 stages must be re-run in order against the current `main` SHA. The 2026-09-23 audit comments are historical baseline evidence, not current PASS/FAIL results.
 
 ## 7. Çalışma ilkesi
 
