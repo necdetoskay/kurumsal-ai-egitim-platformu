@@ -9,7 +9,7 @@
 
 AEGIS MUR #105 does **not** discard the V1 design foundation. The core technical and safety invariants below remain frozen.
 
-M0/M1 promotion and M7 browser mission qualification are complete on `main`. MUR remains open for whole-application debt closure and M8 release hardening; V1 is not release-complete while the approved self-hosted runner and final M8 evidence are outstanding.
+M0/M1 promotion and M7 browser mission qualification are complete on `main` as capability recovery milestones. They do not close the separate L3 M00–M04 audit stages defined by #114. MUR remains open for the ordered L3 re-audit, whole-application debt closure and M8 release hardening; V1 is not release-complete while the approved self-hosted runner and final M8 evidence are outstanding.
 
 `main` remains the single V1 release baseline. The Organization canonical line was promoted through PR #108; `design/organization-management-canonical-v1` is retained as integration history, not an outstanding promotion target.
 
