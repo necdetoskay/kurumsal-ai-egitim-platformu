@@ -6,6 +6,8 @@
 
 This roadmap's M0–M8 labels describe product capability recovery phases. They are not the governing L3 audit stages in #114. The #114 execution contract is M00 Baseline & Inventory → M01 Architecture Review → M02 Integrity & Security → M03 Runtime/UI MUR → M04 Debt Register → M05+ Repair Waves, with exact-SHA regression and MUR/RTR re-test after every repair wave. A merged capability PR or a green mission E2E suite does not automatically close an L3 audit stage.
 
+**Latest M00 checkpoint (2026-12-30, main@82146ffb): FAIL/BLOCKED.** The production API now mounts the mission route families and the web entry no longer contains the old demo identity. M7 browser mission E2E passed (PR #147, CI #35854283148). But the main CI workflow still uses `ubuntu-latest` and `pnpm install --no-frozen-lockfile`. PR #149 has a lockfile/frozen-install change but is unmerged and still hosted-runner based. D005/D006 remain unresolved on main, so the L3 audit must not advance to M01 yet.
+
 ## Objective
 
 Restore execution order around the product's fundamental learning mission without rewriting working foundations.
