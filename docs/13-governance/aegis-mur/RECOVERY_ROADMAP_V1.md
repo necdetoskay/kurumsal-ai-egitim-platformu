@@ -1,6 +1,10 @@
 # AEGIS MUR — V1 Mission Recovery Roadmap
 
-**Status:** Active recovery record — M0, M1 and M7 qualified; M8 release hardening remains open
+**Status:** Capability recovery record — M0/M1/M7 evidence exists; M8 release hardening remains open. The separate L3 M00–M04 audit under #114 requires re-audit.
+
+## Governance terminology
+
+This roadmap's M0–M8 labels describe product capability recovery phases. They are not the governing L3 audit stages in #114. The #114 execution contract is M00 Baseline & Inventory → M01 Architecture Review → M02 Integrity & Security → M03 Runtime/UI MUR → M04 Debt Register → M05+ Repair Waves, with exact-SHA regression and MUR/RTR re-test after every repair wave. A merged capability PR or a green mission E2E suite does not automatically close an L3 audit stage.
 
 ## Objective
 
