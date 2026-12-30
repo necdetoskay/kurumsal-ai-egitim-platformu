@@ -1,9 +1,13 @@
 # AEGIS MUR — M0 Canonical Truth Reconciliation Evidence
 
-**Status:** CLOSED — promotion reconciled; post-M7 evidence refreshed on 2026-12-30  
+**Status:** CLOSED — M0 capability-phase promotion reconciled; L3 M00–M04 audit remains separate and open  
 **Release baseline:** `main`  
 **Promotion baseline:** `d0716d4cbd8284d7f5970608ad4cdbb19fc9eb76`  
 **Active execution tracker:** #114
+
+## Terminology guard
+
+The M0/M1/M7 labels in this file refer to the capability recovery phases in the MUR recovery roadmap. They do **not** close the governing L3 audit stages M00–M05+ defined in issue #114. The L3 audit must re-run its baseline, architecture, integrity/security, runtime/UI and debt-register checks against the current exact `main` SHA after the later repair waves.
 
 ## Reconciled truth
 
