@@ -1,9 +1,13 @@
 # AEGIS MUR — M0 Canonical Truth Reconciliation Evidence
 
-**Status:** CLOSED — reconciled on 2026-09-23  
+**Status:** CLOSED — M0 capability-phase promotion reconciled; L3 M00–M04 audit remains separate and open  
 **Release baseline:** `main`  
 **Promotion baseline:** `d0716d4cbd8284d7f5970608ad4cdbb19fc9eb76`  
 **Active execution tracker:** #114
+
+## Terminology guard
+
+The M0/M1/M7 labels in this file refer to the capability recovery phases in the MUR recovery roadmap. They do **not** close the governing L3 audit stages M00–M05+ defined in issue #114. The L3 audit must re-run its baseline, architecture, integrity/security, runtime/UI and debt-register checks against the current exact `main` SHA after the later repair waves.
 
 ## Reconciled truth
 
@@ -17,14 +21,14 @@ Accepted evidence retained from the earlier reconciliation:
 
 ## Current baseline findings
 
-Exact inspection of the promotion baseline shows:
-- Organization domain/API/data/web contracts are present.
-- Audience -> assignment workflow and PostgreSQL persistence integration are present.
-- Production Fastify composition currently exposes readiness endpoints but does not yet register the mission API surface.
-- The web shell still contains demo session/data composition and therefore is not production mission evidence.
-- Browser mission E2E is not yet a release gate.
+The promoted main baseline and later MUR merges establish:
+- Organization domain/API/data/web contracts and the M1 audience -> Learning Assignment persistence boundary are present on main.
+- PR #108 promoted the qualified M1B commit 95e13691356e39af553fb544e33d7769df865ebb; its recorded CI run #113 passed clean DB migration and the dedicated M1 PostgreSQL integration gate.
+- PR #147 and issue #136 are merged/closed. The browser-backed mission suite covers the full author-to-admin mission, insufficient-evidence abstention, cross-tenant fail-closed behavior, and replay/history integrity.
+- The earlier readiness-only API and demo-shell findings describe the pre-M7 baseline and must not be treated as current release truth.
+- M8 remains open: PR #149's CI run #35855421983 passed its listed checks, but its workflow still uses ubuntu-latest rather than the required approved Linux self-hosted runner. The M8 final evidence fields remain PENDING.
 
-These are tracked under #114 and are repaired in M1/M7 rather than misclassified as missing Organization implementation.
+The remaining release qualification is tracked under #114 and #148. This evidence refresh does not declare MUR or V1 release complete.
 
 ## Canonical execution decision
 
@@ -44,4 +48,4 @@ The backend-first roadmap remains architectural/history context, but MUR recover
 - [x] Split-baseline language reconciled.
 - [x] Remaining runtime gaps moved into the debt register rather than hidden by subsystem test success.
 
-M0 is closed. Proceed to M1 runtime composition and Organization -> Learning mission qualification.
+M0 and M1 promotion/qualification are closed. M7 mission E2E is qualified. Continue with M8 release hardening; do not declare V1 complete until its runner and final evidence gates pass.

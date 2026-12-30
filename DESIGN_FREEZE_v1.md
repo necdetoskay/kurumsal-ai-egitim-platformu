@@ -9,9 +9,9 @@
 
 AEGIS MUR #105 does **not** discard the V1 design foundation. The core technical and safety invariants below remain frozen.
 
-M0 canonical reconciliation is complete: Organization canonical V1 and the M1 learning bridge are on `main`. MUR remains open only to close verified mission/runtime debt and complete the learner mission.
+M0/M1 promotion and M7 browser mission qualification are complete on `main` as capability recovery milestones. They do not close the separate L3 M00–M04 audit stages defined by #114. MUR remains open for the ordered L3 re-audit, whole-application debt closure and M8 release hardening; V1 is not release-complete while the approved self-hosted runner and final M8 evidence are outstanding.
 
-`main` remains the single V1 release baseline. Work on `design/organization-management-canonical-v1` is an integration source and is not considered part of the release baseline until promoted to `main` through reviewed qualification.
+`main` remains the single V1 release baseline. The Organization canonical line was promoted through PR #108; `design/organization-management-canonical-v1` is retained as integration history, not an outstanding promotion target.
 
 The historical `docs/18-sprints/SPRINT_ROADMAP_V1.md` is superseded for execution ordering. It remains only for traceability.
 
@@ -122,4 +122,4 @@ New V1 feature expansion is frozen during MUR recovery unless it:
 2. closes a CRITICAL/HIGH MUR finding, or
 3. is required for security, data integrity or release safety.
 
-Canonical reconciliation/promotion is complete. The next baseline work is M1 production runtime composition and real Organization -> Learning qualification, followed by learner and Learning Insight mission completion.
+Capability-phase M0/M1 promotion and M7 mission E2E qualification are complete; this does not close the separate L3 audit stages under #114. The latest M00 audit checkpoint on main@82146ffb is FAIL/BLOCKED because D005 (frozen dependency install) and D006 (approved self-hosted runner) remain unresolved on main. Continue M00 until those gates are resolved; then proceed through M01–M04 in the order recorded in #114. M8 release hardening under #148/#149 remains open. Do not reopen completed Organization or learner mission work without new contrary evidence.

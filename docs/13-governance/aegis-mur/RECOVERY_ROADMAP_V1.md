@@ -1,6 +1,12 @@
 # AEGIS MUR — V1 Mission Recovery Roadmap
 
-**Status:** Proposed canonical recovery sequence
+**Status:** Capability recovery record — M0/M1/M7 evidence exists; M8 release hardening remains open. The separate L3 M00–M04 audit under #114 requires re-audit.
+
+## Governance terminology
+
+This roadmap's M0–M8 labels describe product capability recovery phases. They are not the governing L3 audit stages in #114. The #114 execution contract is M00 Baseline & Inventory → M01 Architecture Review → M02 Integrity & Security → M03 Runtime/UI MUR → M04 Debt Register → M05+ Repair Waves, with exact-SHA regression and MUR/RTR re-test after every repair wave. A merged capability PR or a green mission E2E suite does not automatically close an L3 audit stage.
+
+**Latest M00 checkpoint (2026-12-30, main@82146ffb): FAIL/BLOCKED.** The production API now mounts the mission route families and the web entry no longer contains the old demo identity. M7 browser mission E2E passed (PR #147, CI #35854283148). But the main CI workflow still uses `ubuntu-latest` and `pnpm install --no-frozen-lockfile`. PR #149 has a lockfile/frozen-install change but is unmerged and still hosted-runner based. D005/D006 remain unresolved on main, so the L3 audit must not advance to M01 yet.
 
 ## Objective
 
@@ -10,67 +16,29 @@ The recovery roadmap is intentionally narrower than the full backlog. Its goal i
 
 ## Phase M0 — Canonical Truth Reconciliation
 
-### Goal
-Establish one trusted execution baseline before new feature expansion.
+**Status: CLOSED — promoted to the single V1 baseline.**
 
-### Evidence already established
+### Verified evidence
+- main is the declared V1 release baseline.
+- PR #108 merged the accepted Organization canonical line and M1 bridge into main on 2026-09-10.
+- PR #108 records the final qualified M1B SHA 95e13691356e39af553fb544e33d7769df865ebb and successful CI run #113.
+- The promotion includes the Organization invariants and the already-implemented #68 audience resolver; no duplicate resolver was introduced.
+- Global Design Freeze was amended through PR #106. The promoted baseline is main.
 
-- `main` is not the only branch containing accepted project work.
-- `design/organization-management-canonical-v1` is ahead of `main` and contains Organization canonical docs and implementation.
-- PR #99 (Phase 5) and PR #104 (Phase 6) are merged to that branch, not to `main`.
-- Therefore Organization work must be integrated/qualified, not reimplemented.
+The earlier split-baseline findings are historical context, not current execution work.
 
-### Remaining work
-- decide the promoted V1 baseline strategy for `main` vs `design/organization-management-canonical-v1`,
-- reconcile `DESIGN_FREEZE_v1.md` status/version,
-- select one canonical V1 roadmap and mark the conflicting roadmap historical/subordinate,
-- map critical closed issues to PR -> target branch -> merge commit -> test/runtime evidence,
-- verify the Organization branch against current root build/test/migration/runtime gates before promotion,
-- record any incompatibility introduced by the 34-commit branch delta.
+## Phase M1 — Organization Audience → Learning Assignment
 
-### Exit gate
-- exactly one declared V1 integration/release baseline,
-- exactly one active execution roadmap,
-- no active canonical epic references unresolved docs,
-- Organization branch promotion/rejection decision recorded,
-- issue -> PR -> target branch -> merge commit -> tests/runtime evidence chain available for critical completed work.
+**Status: CLOSED — transactional PostgreSQL qualification promoted to main.**
 
-## Phase M1 — Promote & Qualify Organization-to-Learning Bridge
+### Verified evidence
+- PR #111 established the Learning-owned assignment-origin contract and tenant-safe persistence constraints.
+- PR #113 added the transactional persistence boundary and post-migration PostgreSQL integration gate.
+- PR #108 promoted the qualified M1B commit 95e13691356e39af553fb544e33d7769df865ebb to main after CI run #113 passed.
+- Qualification covers persisted confirmed resolutions, durable replay, rollback after injected failure, concurrency convergence, cross-tenant rejection, provenance preservation and assignment-origin lineage.
+- Issues #107, #110 and #112 are closed with evidence comments.
 
-### Goal
-Bring the already implemented Organization audience capability into the declared V1 baseline and prove it connects to Learning Assignment correctly.
-
-### Existing implementation evidence
-
-Phase 6 #68 / PR #104 already provides:
-- typed Organization / Company / Department / Group / Employee audience targets,
-- exactly-one-target persistence constraint,
-- deterministic resolver,
-- overlap deduplication,
-- explicit unlinked Employee -> User handling,
-- stable resolution fingerprint/snapshot lineage,
-- preview counts,
-- side-effect-free preview,
-- idempotent confirm/handoff contract,
-- cross-tenant/cross-organization fail-closed behavior,
-- API/web qualification tests.
-
-### Work
-- integrate/rebase the Organization canonical branch into the chosen V1 baseline,
-- resolve root-package/API/web conflicts without weakening Organization invariants,
-- bind assignment handoff to the actual Learning Assignment application boundary,
-- run DB migration qualification against representative baseline data,
-- run mixed-target, replay, tenant and historical snapshot tests,
-- remove any duplicate implementation created outside the canonical branch.
-
-### Explicit non-goals
-- new HR/ERP adapters,
-- generalized HR workflow expansion,
-- additional Organization dashboard polish not required by audience selection,
-- rebuilding #68 from scratch.
-
-### Exit gate
-A real published training can be assigned through the integrated Organization audience resolver and produce one deterministic learner assignment set with stable historical evidence on the declared V1 baseline.
+The old branch-promotion task list is retained in GitHub issue history; it is not a reason to rebuild Organization or the audience resolver.
 
 ## Phase M2 — Learner Core Experience
 
@@ -193,18 +161,24 @@ All hard gates green and the product-owner mission scenario can be demonstrated 
 
 ## Phase M8 — V1 Release Hardening
 
-### Goal
-Only after mission completion, finish release readiness.
+**Status: ACTIVE — PR #149 is open; final release qualification is not complete.**
 
-### Work
-- performance/load baseline,
-- security regression,
-- migration forward/rollback strategy,
-- backup/restore drill,
-- operational runbooks,
-- known limitations,
-- production-like deployment/UAT,
-- numeric mission KPI thresholds based on observed qualification data.
+### Goal
+Complete release readiness after the M7 browser mission gate.
+
+### Verified state
+- PR #149 adds built API/web UAT, authenticated API latency baseline, security regression, PostgreSQL backup/restore, runbooks and a committed lockfile.
+- CI run #35855421983 passed on the PR head SHA e9a5b3d8bc386523c0aeae36538039a2e4c7afbf.
+- The workflow still declares runs-on: ubuntu-latest. M8 requires an approved Linux self-hosted runner with Docker/browser capability.
+- M8_RELEASE_HARDENING.md final evidence fields (exact SHA, CI, browser mission, p95, backup/restore and self-hosted runner) remain PENDING.
+
+### Remaining release gates
+- move CI to the repository's approved self-hosted runner labels without losing Docker/browser qualification;
+- rerun the full exact-SHA gate on that runner;
+- record exact release evidence and verify production-like UAT;
+- review and close #148 only when every mandatory gate is evidenced.
+
+A green hosted-runner CI is useful evidence, but it does not satisfy the self-hosted-runner acceptance criterion.
 
 ## Deferred queue during recovery
 

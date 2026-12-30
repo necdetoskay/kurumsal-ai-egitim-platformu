@@ -91,29 +91,40 @@ Amaç, kurumun eğitim içeriği oluşturmasını ve çalışanlara sunmasını 
 
 ## 6. AEGIS MUR current state
 
-Tracking epic: **#105 — V1 Mission Realignment & Recovery Gate**
+Tracking epic: **#105 — V1 Mission Realignment & Recovery Gate**  
+Whole-application debt loop: **#114 — L3 Whole-application debt closure loop**
 
-Current MUR verdict:
+Current verdict:
 
-**MISSION ALIGNED / EXECUTION DRIFTED**
+**M7 mission E2E evidence is green; L3 M00–M04 re-audit and M8 release hardening remain open.**
 
-Önemli baseline gerçeği:
+Verified phase state:
+- **M0:** closed; Organization canonical work promoted to main by PR #108.
+- **M1:** closed; audience → Learning Assignment transactional PostgreSQL qualification promoted by PR #108.
+- **M7:** closed; browser-backed mission E2E merged through PR #147 / issue #136.
+- **M8:** active; PR #149 remains open and the self-hosted runner plus final evidence gates are not yet satisfied.
 
-- `main` tek V1 release baseline olarak kalır.
-- `design/organization-management-canonical-v1` Organization Management için önemli kabul edilmiş work line'ıdır.
-- Bu branch'teki tamamlanmış işleri yeniden yazmak yerine review + qualification sonrası `main` baseline'a promote etmek hedeflenir.
+Issues #107, #110 and #112 were closed with evidence comments on 2026-12-30. These are M0/M1 capability-phase issues; they do not close the separate L3 audit stages M00–M04 under #114. The #114 audit comments from 2026-09-23 record the earlier baseline as FAIL and must be re-audited against the post-repair main baseline. Parent #105 and whole-application loop #114 remain open.
+
+The single V1 release baseline remains main. The former Organization canonical branch is now an integration-history reference, not an outstanding promotion target.
 
 MUR recovery order:
 
 `M0 Canonical Truth`
-→ `M1 Organization Audience Promotion`
+→ `M1 Organization Audience → Learning Assignment`
 → `M2 Learner Core`
-→ `M3 Assessment/Result/Certificate`
+→ `M3 Assessment / Result / Certificate`
 → `M4 Objective Evidence`
-→ `M5 Learning Insight/Recommendation`
+→ `M5 Learning Insight / Recommendation`
 → `M6 Organization Learning Analytics`
-→ `M7 Mission E2E`
-→ `M8 Release Hardening`
+→ `M7 Mission E2E — qualified`
+→ `M8 Release Hardening — open`
+
+Current M8 PR: [#149](https://github.com/necdetoskay/kurumsal-ai-egitim-platformu/pull/149). Its hosted CI is green, but the mandatory approved self-hosted runner and final evidence record remain outstanding. Main's current CI still uses `ubuntu-latest` and `pnpm install --no-frozen-lockfile`; PR #149 contains the lockfile/frozen-install work, but is not merged.
+
+**M00 re-audit checkpoint — main@82146ffb (2026-12-30): FAIL/BLOCKED.** The production API now mounts Organization, audience, training, learner, assessment, insight and analytics routes; `apps/web/src/main.tsx` no longer contains `demoSession`/demo-user/demo-tenant; M7 browser E2E passed on PR #147 head `052fc109861a8f5046d036b114c55caa8e64ea56` (CI run #35854283148) and merged to main. However main CI still runs on `ubuntu-latest` and installs with `pnpm install --no-frozen-lockfile`. PR #149 contains a committed lockfile and frozen install, but remains unmerged and still uses a hosted runner. D005/D006 therefore remain unresolved on main. Do not advance the L3 audit to M01 until the M00 gate is resolved under #114.
+
+The 2026-09-23 M00–M04 FAIL notes remain historical baseline evidence; the new checkpoint above supersedes their implementation observations but not their audit-stage outcome.
 
 ## 7. Çalışma ilkesi
 

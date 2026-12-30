@@ -2,39 +2,27 @@
 
 Bu klasör Kurumsal AI Eğitim Platformu'nun kanonik ürün ve mühendislik dokümantasyonudur.
 
-## Ana fazlar
+## Canonical entry points
 
-| Faz | Konu | Durum |
-|---|---|---|
-| 00 | Foundation | Yeniden düzenlenecek |
-| 01 | Product | Yeniden düzenlenecek |
-| 02 | Domain | Yeniden düzenlenecek |
-| 03 | Business Rules | Yeniden düzenlenecek |
-| 04 | Event Storming | Yeniden düzenlenecek |
-| 05 | Architecture | Yeniden düzenlenecek |
-| 06 | Database | Yeniden düzenlenecek |
-| 07 | API | Yeniden düzenlenecek |
-| 08 | AI | Yeniden düzenlenecek |
-| 09 | Security | Yeniden düzenlenecek |
-| 10 | Frontend | Yeniden düzenlenecek |
-| 11 | Mobile | V2'ye ertelendi |
-| 12 | DevOps | Yeniden düzenlenecek |
-| 13 | Testing | Yeniden düzenlenecek |
-| 14 | Observability | Yeniden düzenlenecek |
-| 15 | Deployment | Yeniden düzenlenecek |
-| 16 | Development | Yeniden düzenlenecek |
-| 17 | Roadmap | Yeniden düzenlenecek |
-| 18 | Sprints | Yeniden düzenlenecek |
-| 20 | C4 Architecture | Mevcut çalışma doğrulanacak |
-| 21 | UML | Mevcut çalışma doğrulanacak |
-| 22 | PostgreSQL | Mevcut çalışma doğrulanacak |
-| 23 | OpenAPI 3.1 | Mevcut çalışma doğrulanacak |
-| 24 | Event Catalog | Mevcut çalışma doğrulanacak |
-| 25 | ADR | Mevcut çalışma doğrulanacak |
-| 26 | UI/UX | Mevcut çalışma doğrulanacak |
-| 27 | AI Prompt & Evaluation | Mevcut çalışma doğrulanacak |
-| 28 | Coding Agent Pack | Mevcut çalışma doğrulanacak |
+- `../START_HERE.md` — ürün amacı, kanonik okuma sırası ve güncel MUR durumu.
+- `../DESIGN_FREEZE_v1.md` — V1 mimari sınırları, hard invariants ve change control.
+- `00-foundation/` — ürün amacı, kapsam ve ilkeler.
+- `02-domain/` — domain map ve bounded context sınırları.
+- `06-architecture/`, `06-backend/`, `07-data/`, `09-api/` — mimari, backend, veri ve API sözleşmeleri.
+- `08-ai/`, `09-authoring/`, `evals/golden/` — AI üretim, değerlendirme ve authoring sözleşmeleri.
+- `10-sprints/BACKEND_FIRST_SPRINT_ROADMAP_V1.md` — kanonik backend-first uygulama sırası.
+- `13-governance/aegis-mur/` — MUR recovery ve release qualification kayıtları.
+- `17-quality/`, `artifacts/ultef/` — kalite ve test kanıtları.
 
-## Önemli not
+## Execution status
 
-Önceki sohbetlerde hızlı taslaklar ve ZIP paketleri üretildi. Bu repo'ya aktarırken hiçbir belge otomatik olarak kanonik kabul edilmeyecek. Konuşulan ürün davranışı, mevcut taslaklar ve yeni mimari kararlar tutarlılık açısından gözden geçirilecek ve ardından repo içindeki sürüm kanonik hale getirilecektir.
+AEGIS MUR phase status and release blockers are maintained in:
+- `13-governance/aegis-mur/RECOVERY_ROADMAP_V1.md`
+- `13-governance/aegis-mur/M0_RECONCILIATION_EVIDENCE.md`
+- GitHub issues #105 and #114; M8 release gate #148 / PR #149.
+
+Do not infer that every folder is complete from its presence in this index. Use the relevant canonical document, implementation and exact-SHA test evidence for each capability.
+
+## Historical material
+
+Superseded roadmaps and older design artifacts may remain for traceability. They are not execution authority when `START_HERE.md` or `DESIGN_FREEZE_v1.md` names a newer canonical source.
